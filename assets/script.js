@@ -1,6 +1,11 @@
 "use strict";
 
-// Mobile navigation toggle
+// Mobile navigation toggle (progressive enhancement).
+// CSS keeps the navigation visible by default. Only after both listeners
+// below are registered do we add .js-nav to <html>, which enables the
+// hidden dropdown + toggle button on mobile. If JavaScript is disabled,
+// fails to load, or errors before that point, the menu stays visible and
+// the toggle stays hidden.
 (function () {
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.getElementById("navigasi-utama");
@@ -19,6 +24,8 @@
       toggle.setAttribute("aria-label", "Buka menu navigasi");
     }
   });
+
+  document.documentElement.classList.add("js-nav");
 })();
 
 // Current year in footer
