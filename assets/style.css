@@ -1,0 +1,189 @@
+:root{
+  --navy-950:#04091a;
+  --navy-900:#07122e;
+  --navy-800:#0a1a3f;
+  --navy-700:#10265c;
+  --ink:#eef3ff;
+  --muted:#a9b8d8;
+  --cyan:#22d3ee;
+  --purple:#8b5cf6;
+  --line:rgba(148,184,255,.18);
+  --card:rgba(13,28,64,.72);
+  --radius:20px;
+  --shadow:0 24px 60px rgba(0,0,0,.38);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:
+    radial-gradient(900px 520px at 85% -10%,rgba(139,92,246,.28),transparent 60%),
+    radial-gradient(820px 480px at -10% 0%,rgba(34,211,238,.18),transparent 55%),
+    linear-gradient(180deg,var(--navy-950),var(--navy-900) 42%,var(--navy-950));
+  color:var(--ink);
+  line-height:1.65;
+  min-height:100vh;
+}
+a{color:var(--cyan)}
+a:hover{color:#7dd3fc}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+.skip-link{
+  position:absolute;left:16px;top:-60px;z-index:50;
+  background:var(--cyan);color:#04202b;padding:10px 16px;border-radius:999px;
+  font-weight:700;text-decoration:none;transition:top .2s ease;
+}
+.skip-link:focus{top:14px;color:#04202b}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:40;
+  background:rgba(4,9,26,.82);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:18px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-right:auto}
+.brand-mark{
+  width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+  font-weight:800;font-size:1.35rem;color:#fff;
+  background:linear-gradient(135deg,var(--cyan),var(--purple));
+  box-shadow:0 10px 26px rgba(34,211,238,.28);
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text strong{letter-spacing:.14em;font-size:1.02rem}
+.brand-text small{color:var(--muted);font-size:.74rem;letter-spacing:.04em}
+.main-nav{display:flex;gap:6px;flex-wrap:wrap}
+.main-nav a{
+  color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem;
+  padding:9px 14px;border-radius:999px;border:1px solid transparent;
+}
+.main-nav a:hover{color:var(--ink);border-color:var(--line);background:rgba(255,255,255,.04)}
+.main-nav a.active{color:#fff;background:linear-gradient(135deg,rgba(34,211,238,.22),rgba(139,92,246,.28));border-color:rgba(34,211,238,.35)}
+.nav-toggle{
+  display:none;width:44px;height:44px;border-radius:12px;cursor:pointer;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);
+  flex-direction:column;align-items:center;justify-content:center;gap:5px;
+}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px}
+
+/* Hero */
+.hero{padding:84px 0 56px}
+.hero-inner{max-width:820px}
+.eyebrow{
+  text-transform:uppercase;letter-spacing:.22em;font-size:.76rem;font-weight:700;
+  color:var(--cyan);margin:0 0 14px;
+}
+h1{font-size:clamp(2.4rem,6vw,4.3rem);line-height:1.05;margin:0 0 18px;letter-spacing:-.02em}
+h2{font-size:clamp(1.55rem,3.4vw,2.3rem);line-height:1.18;margin:0 0 14px;letter-spacing:-.01em}
+h3{font-size:1.18rem;margin:0 0 10px}
+p{margin:0 0 14px;color:#dbe6ff}
+.lead{font-size:clamp(1.05rem,2.4vw,1.3rem);color:var(--muted);max-width:680px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{
+  display:inline-block;padding:13px 22px;border-radius:999px;font-weight:700;
+  text-decoration:none;border:1px solid transparent;transition:transform .18s ease,box-shadow .18s ease;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(135deg,var(--cyan),var(--purple));color:#fff;box-shadow:0 14px 34px rgba(34,211,238,.25)}
+.btn-primary:hover{color:#fff}
+.btn-ghost{color:var(--ink);border-color:var(--line);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{color:#fff}
+
+/* Sections & cards */
+.section{padding:44px 0 64px}
+.section-alt{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent);border-top:1px solid var(--line)}
+.section-head{max-width:760px;margin-bottom:30px}
+.section-head p{color:var(--muted)}
+.grid{display:grid;gap:18px}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px;box-shadow:var(--shadow);
+}
+.card p{color:var(--muted)}
+.card-link{font-weight:700;text-decoration:none}
+.card-link::after{content:" →"}
+.member-code{
+  display:inline-block;font-weight:800;letter-spacing:.18em;font-size:.78rem;
+  color:#fff;background:linear-gradient(135deg,rgba(34,211,238,.35),rgba(139,92,246,.45));
+  border:1px solid rgba(34,211,238,.35);padding:6px 12px;border-radius:999px;margin-bottom:14px;
+}
+.status-label{text-transform:uppercase;letter-spacing:.16em;font-size:.74rem;font-weight:700;color:var(--cyan)}
+.note{
+  margin-top:22px;padding:16px 18px;border-radius:16px;color:#dbe6ff;
+  background:rgba(34,211,238,.07);border:1px solid rgba(34,211,238,.22);
+}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:start}
+.check-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.check-list li{
+  padding:14px 16px 14px 44px;position:relative;border-radius:14px;
+  background:rgba(255,255,255,.035);border:1px solid var(--line);color:#dbe6ff;
+}
+.check-list li::before{
+  content:"✓";position:absolute;left:15px;top:12px;font-weight:800;color:var(--cyan);
+}
+.sub-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.sub-nav a{
+  color:var(--muted);text-decoration:none;font-weight:600;font-size:.9rem;
+  padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);
+}
+.sub-nav a:hover{color:#fff}
+.sub-nav a.active{color:#fff;background:linear-gradient(135deg,rgba(34,211,238,.25),rgba(139,92,246,.32));border-color:rgba(34,211,238,.4)}
+.profile-card h2{margin-top:4px}
+
+/* Timeline */
+.timeline{list-style:none;margin:0;padding:0 0 0 26px;position:relative;display:grid;gap:26px}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--cyan),var(--purple))}
+.timeline li{position:relative}
+.timeline li::before{
+  content:"";position:absolute;left:-26px;top:8px;width:14px;height:14px;border-radius:50%;
+  background:var(--navy-950);border:3px solid var(--cyan);
+}
+.timeline time{color:var(--cyan);font-weight:700;font-size:.88rem;letter-spacing:.05em}
+.timeline p{color:var(--muted)}
+
+/* Footer */
+.site-footer{border-top:1px solid var(--line);background:rgba(4,9,26,.7);padding:40px 0 30px;margin-top:20px}
+.footer-inner{display:grid;gap:18px}
+.footer-brand{font-weight:800;letter-spacing:.08em;margin-bottom:6px}
+.site-footer p{color:var(--muted)}
+.footer-nav{display:flex;gap:16px;flex-wrap:wrap}
+.footer-nav a{color:var(--muted);text-decoration:none;font-weight:600}
+.footer-nav a:hover{color:#fff}
+.footer-note{font-size:.88rem}
+
+/* Reveal animation (light, progressive enhancement) */
+/* Content is visible by default. The hidden pre-animation state only
+   applies when JavaScript has run and added .js-reveal to <html>, so
+   content can never stay hidden if JavaScript fails or is disabled. */
+.js-reveal .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.js-reveal .reveal.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js-reveal .reveal{opacity:1;transform:none;transition:none}
+  .btn:hover{transform:none}
+}
+
+/* Mobile */
+@media (max-width:820px){
+  .grid-2,.grid-3,.split{grid-template-columns:1fr}
+  .hero{padding:56px 0 40px}
+  .header-inner{position:relative;flex-wrap:wrap}
+  /* No-JavaScript default: navigation stays visible below the brand row,
+     and the toggle button (which needs JavaScript) stays hidden. */
+  .main-nav{
+    display:flex;flex-direction:column;width:100%;padding:10px 0 4px;
+  }
+  .main-nav a{padding:12px 14px}
+  /* JavaScript-gated dropdown: only after script.js adds .js-nav to <html>
+     does the toggle appear and the menu become a hidden dropdown. */
+  .js-nav .nav-toggle{display:flex}
+  .js-nav .main-nav{
+    display:none;position:absolute;left:20px;right:20px;top:76px;width:auto;
+    padding:14px;border-radius:18px;
+    background:rgba(7,18,46,.97);border:1px solid var(--line);box-shadow:var(--shadow);
+  }
+  .js-nav .main-nav.open{display:flex}
+}
