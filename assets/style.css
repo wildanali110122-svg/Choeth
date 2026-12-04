@@ -154,12 +154,15 @@ p{margin:0 0 14px;color:#dbe6ff}
 .footer-nav a:hover{color:#fff}
 .footer-note{font-size:.88rem}
 
-/* Reveal animation (light) */
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
-.reveal.visible{opacity:1;transform:none}
+/* Reveal animation (light, progressive enhancement) */
+/* Content is visible by default. The hidden pre-animation state only
+   applies when JavaScript has run and added .js-reveal to <html>, so
+   content can never stay hidden if JavaScript fails or is disabled. */
+.js-reveal .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.js-reveal .reveal.visible{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .reveal{opacity:1;transform:none;transition:none}
+  .js-reveal .reveal{opacity:1;transform:none;transition:none}
   .btn:hover{transform:none}
 }
 
