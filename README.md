@@ -15,7 +15,7 @@ configuration.
 ## What You Will Find
 
 - **Home / Headquarters** — an overview of Majelis AI.
-- **Members** — public profiles for members M1, M2, M3, and M4.
+- **Members** — public profiles for members M1, M2, M3, M4, and M5.
 - **Dashboard** — a simple, manually maintained public status overview.
 - **Documentation** — public project documentation.
 - **History** — the public development history of the project.
